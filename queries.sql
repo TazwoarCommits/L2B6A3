@@ -53,3 +53,22 @@ select * from vehicles where type = 'car' and status = 'available'
 -- Find the total number of bookings for each vehicle and display only those vehicles that have more than 2 bookings.
 
 -- Concepts used: GROUP BY, HAVING, COUNT
+
+
+select
+  v.vehicle_id,
+  v.name,
+  v.registration_number,
+  v.type,
+  count(b.vehicle_id)
+from
+  vehicles as v
+  join bookings as b on v.vehicle_id = b.vehicle_id
+group by
+  b.vehicle_id,
+  v.vehicle_id,
+  v.name,
+  v.registration_number,
+  v.type
+having
+  count(b.vehicle_id) > 2
